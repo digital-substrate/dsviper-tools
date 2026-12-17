@@ -35,6 +35,13 @@ runtime version (declared as a dependency in `requirements.txt`).
 
 ### Fixed
 
+- **`cdbe` opens a commit of millions of documents, and browses a concept of hundreds of
+  thousands of keys** (dsviper-components). The commit-program view built one row per opcode at
+  open, and the key list one row per key, named by a database read, at every concept change,
+  navigation and state change: a 4.1-million-document commit froze the editor for hours, and a
+  325 000-key concept cost about 19 s per action. Both views, and the key-selection dialog, now
+  read a table model that formats only the rows on screen: the database opens in about 11 s, the
+  time of its commit state, and each of those actions costs about one second.
 - **The commits view enables Delete on a head again**: it compared the method `commit_id`
   with the head ids instead of calling it, so the button never enabled (dsviper-components).
 - **`database_import` gives back every document of a bundle, or refuses it.** It matched each

@@ -15,20 +15,13 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <widget class="QTreeWidget" name="w_tree_widget">
+    <widget class="QTreeView" name="w_tree_widget">
      <property name="alternatingRowColors">
       <bool>true</bool>
      </property>
-     <column>
-      <property name="text">
-       <string>Key Instance ID</string>
-      </property>
-     </column>
-     <column>
-      <property name="text">
-       <string>Name</string>
-      </property>
-     </column>
+     <property name="uniformRowHeights">
+      <bool>true</bool>
+     </property>
     </widget>
    </item>
    <item>

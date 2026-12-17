@@ -264,7 +264,7 @@
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>
-     <widget class="QTreeWidget" name="w_tree_widget">
+     <widget class="QTreeView" name="w_tree_widget">
       <property name="sizePolicy">
        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
         <horstretch>1</horstretch>
@@ -274,41 +274,9 @@
       <property name="alternatingRowColors">
        <bool>true</bool>
       </property>
-      <column>
-       <property name="text">
-        <string>Attachment</string>
-       </property>
-      </column>
-      <column>
-       <property name="text">
-        <string>Concept</string>
-       </property>
-      </column>
-      <column>
-       <property name="text">
-        <string>Instance ID</string>
-       </property>
-      </column>
-      <column>
-       <property name="text">
-        <string>Opcode</string>
-       </property>
-      </column>
-      <column>
-       <property name="text">
-        <string>Path</string>
-       </property>
-      </column>
-      <column>
-       <property name="text">
-        <string>Position</string>
-       </property>
-      </column>
-      <column>
-       <property name="text">
-        <string>Before Position</string>
-       </property>
-      </column>
+      <property name="uniformRowHeights">
+       <bool>true</bool>
+      </property>
      </widget>
      <widget class="QTextEdit" name="w_text_edit">
       <property name="maximumSize">

@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 from PySide6.QtGui import QIcon
-from PySide6.QtWidgets import QDialog, QTreeWidgetItem
+from PySide6.QtWidgets import QDialog
 
+from .ds_key_list_model import DSKeyListModel
 from .ui_ds_documents_keys_dialog import Ui_DSDocumentsKeysDialog
 from dsviper import AttachmentGetting, ValueKey, KeyNamer
 
@@ -14,6 +15,8 @@ class DSCommitDocumentsKeysDialog(QDialog, Ui_DSDocumentsKeysDialog):
         self._keys = keys
         self._attachment_getting = attachment_getting
         self._key_namer = key_namer
+        self._model = DSKeyListModel(self)
+        self.w_tree_widget.setModel(self._model)
 
         self._configure_title()
         self._configure_ui()
@@ -23,12 +26,11 @@ class DSCommitDocumentsKeysDialog(QDialog, Ui_DSDocumentsKeysDialog):
         self.setWindowIcon(QIcon(":/dsviper_components/images/app.png"))
 
     def selected_key(self) -> ValueKey | None:
-        items = self.w_tree_widget.selectedItems()
-        if len(items) == 0:
+        indexes = self.w_tree_widget.selectionModel().selectedRows()
+        if len(indexes) == 0:
             return None
 
-        row = self.w_tree_widget.indexFromItem(items[0]).row()
-        return self._keys[row]
+        return self._model.key_at(indexes[0].row())
 
     def _setup_connections(self):
         self.w_ok_button.clicked.connect(self.accept)
@@ -46,12 +48,4 @@ class DSCommitDocumentsKeysDialog(QDialog, Ui_DSDocumentsKeysDialog):
         self.setWindowTitle(title)
 
     def _configure(self):
-        for key in self._keys:
-            instance_id = key.instance_id().encoded()
-
-            key_name = "-"
-            if name := self._key_namer.smart_name(key, self._attachment_getting):
-                key_name = name
-
-            item = QTreeWidgetItem(self.w_tree_widget, [instance_id, key_name])
-            item.setToolTip(0, key.detail_type_representation())
+        self._model.reset(self._keys, self._attachment_getting, self._key_namer)

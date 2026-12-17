@@ -16,8 +16,8 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QFrame, QHeaderView, QSizePolicy,
-    QSplitter, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
-    QWidget)
+    QSplitter, QTreeView, QTreeWidget, QTreeWidgetItem,
+    QVBoxLayout, QWidget)
 
 class Ui_DSDocuments(object):
     def setupUi(self, DSDocuments):
@@ -42,7 +42,7 @@ class Ui_DSDocuments(object):
         self.w_abstraction_tree_widget.setSizePolicy(sizePolicy)
         self.w_abstraction_tree_widget.setAlternatingRowColors(True)
         self.splitter.addWidget(self.w_abstraction_tree_widget)
-        self.w_key_tree_widget = QTreeWidget(self.splitter)
+        self.w_key_tree_widget = QTreeView(self.splitter)
         self.w_key_tree_widget.setObjectName(u"w_key_tree_widget")
         sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         sizePolicy1.setHorizontalStretch(1)
@@ -50,6 +50,7 @@ class Ui_DSDocuments(object):
         sizePolicy1.setHeightForWidth(self.w_key_tree_widget.sizePolicy().hasHeightForWidth())
         self.w_key_tree_widget.setSizePolicy(sizePolicy1)
         self.w_key_tree_widget.setAlternatingRowColors(True)
+        self.w_key_tree_widget.setUniformRowHeights(True)
         self.splitter.addWidget(self.w_key_tree_widget)
         self.horizontalSplitter.addWidget(self.splitter)
         self.w_document_tree_widget = QTreeWidget(self.horizontalSplitter)
@@ -74,13 +75,10 @@ class Ui_DSDocuments(object):
         DSDocuments.setWindowTitle(QCoreApplication.translate("DSDocuments", u"Frame", None))
         ___qtreewidgetitem = self.w_abstraction_tree_widget.headerItem()
         ___qtreewidgetitem.setText(0, QCoreApplication.translate("DSDocuments", u"Abstraction", None));
-        ___qtreewidgetitem1 = self.w_key_tree_widget.headerItem()
-        ___qtreewidgetitem1.setText(1, QCoreApplication.translate("DSDocuments", u"Name", None));
-        ___qtreewidgetitem1.setText(0, QCoreApplication.translate("DSDocuments", u"Key Instance ID", None));
-        ___qtreewidgetitem2 = self.w_document_tree_widget.headerItem()
-        ___qtreewidgetitem2.setText(3, QCoreApplication.translate("DSDocuments", u"Type", None));
-        ___qtreewidgetitem2.setText(2, QCoreApplication.translate("DSDocuments", u"Path", None));
-        ___qtreewidgetitem2.setText(1, QCoreApplication.translate("DSDocuments", u"Value", None));
-        ___qtreewidgetitem2.setText(0, QCoreApplication.translate("DSDocuments", u"Component", None));
+        ___qtreewidgetitem1 = self.w_document_tree_widget.headerItem()
+        ___qtreewidgetitem1.setText(3, QCoreApplication.translate("DSDocuments", u"Type", None));
+        ___qtreewidgetitem1.setText(2, QCoreApplication.translate("DSDocuments", u"Path", None));
+        ___qtreewidgetitem1.setText(1, QCoreApplication.translate("DSDocuments", u"Value", None));
+        ___qtreewidgetitem1.setText(0, QCoreApplication.translate("DSDocuments", u"Component", None));
     # retranslateUi
 
