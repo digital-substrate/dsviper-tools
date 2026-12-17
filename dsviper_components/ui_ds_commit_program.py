@@ -17,8 +17,8 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QCheckBox, QFrame, QGridLayout,
     QGroupBox, QHBoxLayout, QHeaderView, QLabel,
-    QSizePolicy, QSpacerItem, QSplitter, QTextEdit,
-    QToolButton, QTreeView, QVBoxLayout, QWidget)
+    QSizePolicy, QSpacerItem, QSplitter, QTableView,
+    QTextEdit, QToolButton, QVBoxLayout, QWidget)
 
 class Ui_DSCommitProgram(object):
     def setupUi(self, DSCommitProgram):
@@ -171,7 +171,7 @@ class Ui_DSCommitProgram(object):
         self.splitter = QSplitter(DSCommitProgram)
         self.splitter.setObjectName(u"splitter")
         self.splitter.setOrientation(Qt.Orientation.Vertical)
-        self.w_tree_widget = QTreeView(self.splitter)
+        self.w_tree_widget = QTableView(self.splitter)
         self.w_tree_widget.setObjectName(u"w_tree_widget")
         sizePolicy3 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         sizePolicy3.setHorizontalStretch(1)
@@ -179,7 +179,6 @@ class Ui_DSCommitProgram(object):
         sizePolicy3.setHeightForWidth(self.w_tree_widget.sizePolicy().hasHeightForWidth())
         self.w_tree_widget.setSizePolicy(sizePolicy3)
         self.w_tree_widget.setAlternatingRowColors(True)
-        self.w_tree_widget.setUniformRowHeights(True)
         self.splitter.addWidget(self.w_tree_widget)
         self.w_text_edit = QTextEdit(self.splitter)
         self.w_text_edit.setObjectName(u"w_text_edit")

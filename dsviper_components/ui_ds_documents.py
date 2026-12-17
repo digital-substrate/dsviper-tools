@@ -16,7 +16,7 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QFrame, QHeaderView, QSizePolicy,
-    QSplitter, QTreeView, QTreeWidget, QTreeWidgetItem,
+    QSplitter, QTableView, QTreeWidget, QTreeWidgetItem,
     QVBoxLayout, QWidget)
 
 class Ui_DSDocuments(object):
@@ -42,7 +42,7 @@ class Ui_DSDocuments(object):
         self.w_abstraction_tree_widget.setSizePolicy(sizePolicy)
         self.w_abstraction_tree_widget.setAlternatingRowColors(True)
         self.splitter.addWidget(self.w_abstraction_tree_widget)
-        self.w_key_tree_widget = QTreeView(self.splitter)
+        self.w_key_tree_widget = QTableView(self.splitter)
         self.w_key_tree_widget.setObjectName(u"w_key_tree_widget")
         sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         sizePolicy1.setHorizontalStretch(1)
@@ -50,7 +50,6 @@ class Ui_DSDocuments(object):
         sizePolicy1.setHeightForWidth(self.w_key_tree_widget.sizePolicy().hasHeightForWidth())
         self.w_key_tree_widget.setSizePolicy(sizePolicy1)
         self.w_key_tree_widget.setAlternatingRowColors(True)
-        self.w_key_tree_widget.setUniformRowHeights(True)
         self.splitter.addWidget(self.w_key_tree_widget)
         self.horizontalSplitter.addWidget(self.splitter)
         self.w_document_tree_widget = QTreeWidget(self.horizontalSplitter)

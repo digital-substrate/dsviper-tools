@@ -42,6 +42,10 @@ runtime version (declared as a dependency in `requirements.txt`).
   325 000-key concept cost about 19 s per action. Both views, and the key-selection dialog, now
   read a table model that formats only the rows on screen: the database opens in about 11 s, the
   time of its commit state, and each of those actions costs about one second.
+- **A state change no longer takes 4 seconds with the commit-program panel open**
+  (dsviper-components). The panel, the key list and the key-selection dialog were tree views,
+  which ask the model of every row about it at each reset; as table views they read only the
+  rows on screen: 0.15 s.
 - **The commits view enables Delete on a head again**: it compared the method `commit_id`
   with the head ids instead of calling it, so the button never enabled (dsviper-components).
 - **`database_import` gives back every document of a bundle, or refuses it.** It matched each

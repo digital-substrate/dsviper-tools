@@ -15,11 +15,8 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <widget class="QTreeView" name="w_tree_widget">
+    <widget class="QTableView" name="w_tree_widget">
      <property name="alternatingRowColors">
-      <bool>true</bool>
-     </property>
-     <property name="uniformRowHeights">
       <bool>true</bool>
      </property>
     </widget>

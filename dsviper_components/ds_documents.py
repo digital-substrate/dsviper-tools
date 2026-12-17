@@ -14,6 +14,7 @@ from .ds_documents_selection import DSDocumentsSelection
 from .ds_item_delegate_no_edit import DSItemDelegateNoEdit
 from .ds_item_delegate_validate import DSItemDelegateValidate
 from .ds_key_list_model import DSKeyListModel
+from .ds_list_table_view import configure_list_table_view
 
 from dsviper import Attachment, PathConst, ValueKey, ViperError, Error, ValueAny, Fuzzer
 from dsviper import KeyNamer, AttachmentGetting, BlobGetting, KeyHelper
@@ -54,6 +55,7 @@ class DSDocuments(QFrame, Ui_DSDocuments):
         self._key_namer: KeyNamer | None = None
         self._key_model = DSKeyListModel(self)
         self._key_selection_updating = False
+        configure_list_table_view(self.w_key_tree_widget)
         self.w_key_tree_widget.setModel(self._key_model)
 
         # Navigation

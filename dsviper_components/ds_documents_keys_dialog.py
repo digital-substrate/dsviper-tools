@@ -4,6 +4,7 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QDialog
 
 from .ds_key_list_model import DSKeyListModel
+from .ds_list_table_view import configure_list_table_view
 from .ui_ds_documents_keys_dialog import Ui_DSDocumentsKeysDialog
 from dsviper import AttachmentGetting, ValueKey, KeyNamer
 
@@ -16,6 +17,7 @@ class DSCommitDocumentsKeysDialog(QDialog, Ui_DSDocumentsKeysDialog):
         self._attachment_getting = attachment_getting
         self._key_namer = key_namer
         self._model = DSKeyListModel(self)
+        configure_list_table_view(self.w_tree_widget)
         self.w_tree_widget.setModel(self._model)
 
         self._configure_title()
