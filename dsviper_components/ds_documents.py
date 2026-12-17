@@ -13,6 +13,7 @@ from .ds_documents_navigation import DSDocumentsNavigation
 from .ds_documents_selection import DSDocumentsSelection
 from .ds_item_delegate_no_edit import DSItemDelegateNoEdit
 from .ds_item_delegate_validate import DSItemDelegateValidate
+from .ds_key_list_model import DSKeyListModel
 
 from dsviper import Attachment, PathConst, ValueKey, ViperError, Error, ValueAny, Fuzzer
 from dsviper import KeyNamer, AttachmentGetting, BlobGetting, KeyHelper
@@ -51,6 +52,9 @@ class DSDocuments(QFrame, Ui_DSDocuments):
         self._abstractions: list[Abstractions] = []
         self._keys: list[ValueKey] = []
         self._key_namer: KeyNamer | None = None
+        self._key_model = DSKeyListModel(self)
+        self._key_selection_updating = False
+        self.w_key_tree_widget.setModel(self._key_model)
 
         # Navigation
         self._navigation: DSDocumentsNavigation | None = None
@@ -127,7 +131,7 @@ class DSDocuments(QFrame, Ui_DSDocuments):
         self.w_abstraction_tree_widget.itemSelectionChanged.connect(self._abstraction_selection_changed)
         self.w_abstraction_tree_widget.customContextMenuRequested.connect(self._abstraction_custom_menu_requested)
 
-        self.w_key_tree_widget.itemSelectionChanged.connect(self._key_selection_changed)
+        self.w_key_tree_widget.selectionModel().selectionChanged.connect(self._key_selection_changed)
         self.w_key_tree_widget.customContextMenuRequested.connect(self._key_custom_menu_requested)
 
         self.w_document_tree_widget.itemSelectionChanged.connect(self._document_selection_changed)
@@ -165,7 +169,7 @@ class DSDocuments(QFrame, Ui_DSDocuments):
 
     def _database_did_close(self):
         self._abstractions.clear()
-        self._keys.clear()
+        self._keys = []
 
         self._key_namer = None
         self._navigation = None
@@ -176,7 +180,7 @@ class DSDocuments(QFrame, Ui_DSDocuments):
         self._reset_current_path()
 
         self._tree_clear(self.w_abstraction_tree_widget)
-        self._tree_clear(self.w_key_tree_widget)
+        self._key_list_reset()
         self._tree_clear(self.w_document_tree_widget)
 
     # MARK: - Abstraction
@@ -283,10 +287,12 @@ class DSDocuments(QFrame, Ui_DSDocuments):
     # MARK: - Keys
     ################################################################################
     def _key_selection_changed(self):
-        items = self.w_key_tree_widget.selectedItems()
-        if len(items):
-            idx = self.w_key_tree_widget.indexFromItem(items[0])
-            self._current_key = self._keys[idx.row()]
+        if self._key_selection_updating:
+            return
+
+        indexes = self.w_key_tree_widget.selectionModel().selectedRows()
+        if len(indexes):
+            self._current_key = self._keys[indexes[0].row()]
         else:
             self._current_key = None
 
@@ -369,21 +375,15 @@ class DSDocuments(QFrame, Ui_DSDocuments):
 
     def _collect_keys_and_reload(self):
         self._collect_keys()
+        self._key_list_reset()
 
-        tree_view = self.w_key_tree_widget
-        tree_view.blockSignals(True)
-        tree_view.clear()
-
-        for key in self._keys:
-            instance_id = key.instance_id().encoded()
-            name = self._name_for_key(key, "-")
-            item = QTreeWidgetItem(tree_view, [instance_id, name])
-            item.setToolTip(0, key.detail_type_representation())
-
-        tree_view.blockSignals(False)
+    def _key_list_reset(self):
+        self._key_selection_updating = True
+        self._key_model.reset(self._keys, self._attachment_getting() if self._keys else None, self._key_namer)
+        self._key_selection_updating = False
 
     def _collect_keys(self):
-        self._keys.clear()
+        self._keys = []
 
         if self._current_abstraction is None:
             return
@@ -400,13 +400,13 @@ class DSDocuments(QFrame, Ui_DSDocuments):
             self._keys.append(ValueKey.cast(key))
 
     def _update_key_selection(self):
-        if self._current_key:
-            for i, key in enumerate(self._keys):
-                if self._current_key == key:
-                    self._tree_update_selection(self.w_key_tree_widget, i)
-                    break
+        self._key_selection_updating = True
+        row = self._key_model.row_of(self._current_key) if self._current_key else -1
+        if row >= 0:
+            self.w_key_tree_widget.setCurrentIndex(self._key_model.index(row, 0))
         else:
-            self._tree_update_clear_selection(self.w_key_tree_widget)
+            self.w_key_tree_widget.selectionModel().clearSelection()
+        self._key_selection_updating = False
 
     def _set_key(self, key: ValueKey):
         if self._current_key and self._current_attachment and self._current_path and self._current_key.type_key() == key.type_key():

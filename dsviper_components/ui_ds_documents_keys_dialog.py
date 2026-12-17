@@ -16,8 +16,8 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QDialog, QHBoxLayout, QHeaderView,
-    QPushButton, QSizePolicy, QSpacerItem, QTreeWidget,
-    QTreeWidgetItem, QVBoxLayout, QWidget)
+    QPushButton, QSizePolicy, QSpacerItem, QTreeView,
+    QVBoxLayout, QWidget)
 
 class Ui_DSDocumentsKeysDialog(object):
     def setupUi(self, DSDocumentsKeysDialog):
@@ -26,9 +26,10 @@ class Ui_DSDocumentsKeysDialog(object):
         DSDocumentsKeysDialog.resize(519, 257)
         self.verticalLayout = QVBoxLayout(DSDocumentsKeysDialog)
         self.verticalLayout.setObjectName(u"verticalLayout")
-        self.w_tree_widget = QTreeWidget(DSDocumentsKeysDialog)
+        self.w_tree_widget = QTreeView(DSDocumentsKeysDialog)
         self.w_tree_widget.setObjectName(u"w_tree_widget")
         self.w_tree_widget.setAlternatingRowColors(True)
+        self.w_tree_widget.setUniformRowHeights(True)
 
         self.verticalLayout.addWidget(self.w_tree_widget)
 
@@ -63,9 +64,6 @@ class Ui_DSDocumentsKeysDialog(object):
 
     def retranslateUi(self, DSDocumentsKeysDialog):
         DSDocumentsKeysDialog.setWindowTitle(QCoreApplication.translate("DSDocumentsKeysDialog", u"Dialog", None))
-        ___qtreewidgetitem = self.w_tree_widget.headerItem()
-        ___qtreewidgetitem.setText(1, QCoreApplication.translate("DSDocumentsKeysDialog", u"Name", None));
-        ___qtreewidgetitem.setText(0, QCoreApplication.translate("DSDocumentsKeysDialog", u"Key Instance ID", None));
         self.w_cancel_button.setText(QCoreApplication.translate("DSDocumentsKeysDialog", u"Cancel", None))
         self.w_ok_button.setText(QCoreApplication.translate("DSDocumentsKeysDialog", u"Ok", None))
     # retranslateUi

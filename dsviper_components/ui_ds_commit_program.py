@@ -18,8 +18,7 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
 from PySide6.QtWidgets import (QApplication, QCheckBox, QFrame, QGridLayout,
     QGroupBox, QHBoxLayout, QHeaderView, QLabel,
     QSizePolicy, QSpacerItem, QSplitter, QTextEdit,
-    QToolButton, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
-    QWidget)
+    QToolButton, QTreeView, QVBoxLayout, QWidget)
 
 class Ui_DSCommitProgram(object):
     def setupUi(self, DSCommitProgram):
@@ -172,7 +171,7 @@ class Ui_DSCommitProgram(object):
         self.splitter = QSplitter(DSCommitProgram)
         self.splitter.setObjectName(u"splitter")
         self.splitter.setOrientation(Qt.Orientation.Vertical)
-        self.w_tree_widget = QTreeWidget(self.splitter)
+        self.w_tree_widget = QTreeView(self.splitter)
         self.w_tree_widget.setObjectName(u"w_tree_widget")
         sizePolicy3 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         sizePolicy3.setHorizontalStretch(1)
@@ -180,6 +179,7 @@ class Ui_DSCommitProgram(object):
         sizePolicy3.setHeightForWidth(self.w_tree_widget.sizePolicy().hasHeightForWidth())
         self.w_tree_widget.setSizePolicy(sizePolicy3)
         self.w_tree_widget.setAlternatingRowColors(True)
+        self.w_tree_widget.setUniformRowHeights(True)
         self.splitter.addWidget(self.w_tree_widget)
         self.w_text_edit = QTextEdit(self.splitter)
         self.w_text_edit.setObjectName(u"w_text_edit")
@@ -215,13 +215,5 @@ class Ui_DSCommitProgram(object):
         self.w_target_id_copy_button.setText(QCoreApplication.translate("DSCommitProgram", u"...", None))
         self.w_use_commit_state_trace_button.setText(QCoreApplication.translate("DSCommitProgram", u"Use Commit State Trace", None))
         self.w_use_description_button.setText(QCoreApplication.translate("DSCommitProgram", u"Use Description", None))
-        ___qtreewidgetitem = self.w_tree_widget.headerItem()
-        ___qtreewidgetitem.setText(6, QCoreApplication.translate("DSCommitProgram", u"Before Position", None));
-        ___qtreewidgetitem.setText(5, QCoreApplication.translate("DSCommitProgram", u"Position", None));
-        ___qtreewidgetitem.setText(4, QCoreApplication.translate("DSCommitProgram", u"Path", None));
-        ___qtreewidgetitem.setText(3, QCoreApplication.translate("DSCommitProgram", u"Opcode", None));
-        ___qtreewidgetitem.setText(2, QCoreApplication.translate("DSCommitProgram", u"Instance ID", None));
-        ___qtreewidgetitem.setText(1, QCoreApplication.translate("DSCommitProgram", u"Concept", None));
-        ___qtreewidgetitem.setText(0, QCoreApplication.translate("DSCommitProgram", u"Attachment", None));
     # retranslateUi
 
