@@ -264,7 +264,7 @@
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>
-     <widget class="QTreeView" name="w_tree_widget">
+     <widget class="QTableView" name="w_tree_widget">
       <property name="sizePolicy">
        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
         <horstretch>1</horstretch>
@@ -272,9 +272,6 @@
        </sizepolicy>
       </property>
       <property name="alternatingRowColors">
-       <bool>true</bool>
-      </property>
-      <property name="uniformRowHeights">
        <bool>true</bool>
       </property>
      </widget>

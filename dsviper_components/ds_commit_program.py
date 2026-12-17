@@ -6,6 +6,7 @@ from PySide6.QtWidgets import QFrame, QLabel
 
 from .ui_ds_commit_program import Ui_DSCommitProgram
 from .ds_commit_program_model import DSCommitProgramModel
+from .ds_list_table_view import configure_list_table_view
 
 from dsviper import (
     CommitStore,
@@ -34,6 +35,7 @@ class DSCommitProgram(QFrame, Ui_DSCommitProgram):
 
         self._store: CommitStore | None = None
         self._model = DSCommitProgramModel(self)
+        configure_list_table_view(self.w_tree_widget)
         self.w_tree_widget.setModel(self._model)
         self._setup_connections()
 

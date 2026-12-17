@@ -16,7 +16,7 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QDialog, QHBoxLayout, QHeaderView,
-    QPushButton, QSizePolicy, QSpacerItem, QTreeView,
+    QPushButton, QSizePolicy, QSpacerItem, QTableView,
     QVBoxLayout, QWidget)
 
 class Ui_DSDocumentsKeysDialog(object):
@@ -26,10 +26,9 @@ class Ui_DSDocumentsKeysDialog(object):
         DSDocumentsKeysDialog.resize(519, 257)
         self.verticalLayout = QVBoxLayout(DSDocumentsKeysDialog)
         self.verticalLayout.setObjectName(u"verticalLayout")
-        self.w_tree_widget = QTreeView(DSDocumentsKeysDialog)
+        self.w_tree_widget = QTableView(DSDocumentsKeysDialog)
         self.w_tree_widget.setObjectName(u"w_tree_widget")
         self.w_tree_widget.setAlternatingRowColors(True)
-        self.w_tree_widget.setUniformRowHeights(True)
 
         self.verticalLayout.addWidget(self.w_tree_widget)
 

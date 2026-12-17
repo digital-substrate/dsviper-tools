@@ -45,7 +45,7 @@
         </property>
        </column>
       </widget>
-      <widget class="QTreeView" name="w_key_tree_widget">
+      <widget class="QTableView" name="w_key_tree_widget">
        <property name="sizePolicy">
         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
          <horstretch>1</horstretch>
@@ -53,9 +53,6 @@
         </sizepolicy>
        </property>
        <property name="alternatingRowColors">
-        <bool>true</bool>
-       </property>
-       <property name="uniformRowHeights">
         <bool>true</bool>
        </property>
       </widget>
